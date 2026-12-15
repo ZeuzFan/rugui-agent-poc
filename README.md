@@ -1,59 +1,56 @@
 # Rugui Agent POC
 
-**Rugui Agent POC** (skill ID: `rugui-content`) is a portable Agent Skill for **brand and product zoom-in videos**, with a starting target of about 15 seconds. It runs as instructions in the host agent; there is no bundled model, video provider, or required Feishu integration.
+用一张产品图，和 AI 助手一起设计一条**约 15 秒的品牌短片**：怎么开场、镜头推近哪个细节、最后让人记住什么。
 
-## v0.2: two creative routes, one production workflow
+[下载 v0.2 源码包](https://github.com/ZeuzFan/rugui-agent-poc/archive/refs/heads/codex/rugui-v0.2.zip) · [查看分镜示例](examples/selected-concept.json) · [成片验收清单](video-review.md)
 
-| Route | Use it when | First handoff |
-| --- | --- | --- |
-| A · Reference-led | “Borrow this reference's look or pacing for our product.” | Observed traits, what to keep/adapt/exclude, and a migration direction |
-| B · Concept-led | “Here is the product; propose ways to tell its story.” | Product insight, three distinct concepts by default, recommendation and decision |
+## 第一次用，不用安装
 
-An inspiration image is not automatically a product asset. “Borrow just the lighting; invent the story” is B with a lighting constraint, not a third route. A reference-only run can plan and list captures but cannot use the borrowed object as the user's product. After a direction is chosen, both routes use the same storyboard, editing/generation, review, and handoff. Selection is not permission to generate externally or publish.
+1. 解压源码包，用能读文件和图片的 AI 助手打开包含 [SKILL.md](SKILL.md) 的文件夹。
+2. 在对话里附上你有权使用的产品照，选下面一段发送。不要把私有素材提交到公开仓库。
 
-- Start at [SKILL.md](SKILL.md) and [creative-router.md](creative-router.md).
-- A: [reference analysis and transfer](reference-analysis.md).
-- B: [creative engine](creative-engine.md), [method library](creative-library.md), [concept brief](concept-brief.md) and [creative review](creative-review.md).
-- Shared: [brand profile](brand-profile.md), [video brief](video-brief.md), [video workflow](video-workflow.md), [video review](video-review.md) and [supporting copy](editorial-workflow.md).
-- Optional: [planning handoff contract](plan-contract.md) and its offline Python checker.
-- Optional: [read-only shot review](review-handoff.md). Prepare a reduced JSON packet and check a reply for coverage, allowed fields and staleness; no network transport or agent invocation is included.
-- Optional: [export checks](video-review.md). Check a local constant-frame-rate clip against the brief with Python and FFmpeg; actual playback, product fidelity and final acceptance remain separate.
+**只有产品照？走 B · 创意路线。**
 
-## Install into a project
-
-```sh
-python3 install.py --agent codex --project /path/to/project
+```text
+请读取 SKILL.md。图 1 是我的产品照，请给我 3 种不同的 15 秒短片拍法。
+每种写清开场、推近哪个细节、为什么。推荐最适合现有素材的一种，等我选。
 ```
 
-| Agent target | Project-local destination |
-| --- | --- |
-| Codex | `.agents/skills/rugui-content/` |
-| Claude Code | `.claude/skills/rugui-content/` |
-| Cursor | `.cursor/skills/rugui-content/` |
-| GitHub Copilot | `.github/skills/rugui-content/` |
-| Gemini CLI | `.gemini/skills/rugui-content/` |
-| Windsurf | `.windsurf/skills/rugui-content/` |
-| Cline | `.cline/skills/rugui-content/` |
-| OpenCode | `.opencode/skills/rugui-content/` |
+**有想借鉴的拍法？再附一张参考图，走 A · 模仿路线。**
 
-Use `python3 install.py --skills-dir /path/to/custom-skills` for a different install location. If Python is unavailable, copy the files in `install.py`'s `SKILL_FILES` list into `rugui-content/`, preserving relative paths. The installer refuses to overwrite an existing skill; back up the old copy and install to a clean location to test an upgrade. For agents without native discovery, explicitly ask them to read `SKILL.md` and its relevant references.
-
-### Test the handoffs
-
-```sh
-# A: reference-only planning is allowed.
-python3 scripts/validate_plan.py examples/reference-only.json
-# B: a fictional user-selected concept, with a timed storyboard and recorded missing footage.
-python3 scripts/validate_plan.py examples/selected-concept.json --stage storyboard
-# The same plan must fail the production check until the blockers are resolved.
-python3 scripts/validate_plan.py examples/selected-concept.json --stage production
-python3 -B -m unittest discover -s tests
+```text
+请读取 SKILL.md。图 1 是我的产品，图 2 仅供分析。
+借鉴图 2 的侧光和留白，为图 1 设计一条 15 秒短片。先给拍法和补拍清单，不要出片。
 ```
 
-The unit tests cover installation, relative links, source roles, task/revision/mode-specific selection and production checks, timeline coverage, video timing checks and read-only review exchange. The two examples are synthetic; they contain no real client assets, approvals or product facts. Plan checks inspect declarations, not actual consent or media. If migrating older records see [the updated contract](plan-contract.md); never manufacture a new approval for an old project.
+**选好后继续说：**“我选 B2。请把 15 秒拆成分镜，逐镜标出起止时间、素材、推近目标和缺少的镜头。”把 `B2` 换成你选的方案编号。
 
-## What is and is not verified
+## 工作流架构
 
-The repository provides a planning workflow and handoff checks; it does not include a rendering backend, hosted concept service, or automatic Feishu synchronization. Keep actual brand choices, per-run approvals, private briefs, media and credentials out of this public repository unless specifically approved for publication.
+```mermaid
+flowchart TD
+    I["素材与品牌要求"] --> A["A · 模仿：拆解参考拍法"]
+    I --> B["B · 创意：提出不同故事"]
+    A --> S["你选方向，助手写分镜"]
+    B --> S
+    S -->|素材、工具和授权齐备| V["剪辑或生成视频"]
+    S -->|条件不足| H["交付分镜和缺项清单"]
+    V --> Q["验收产品细节、运镜和规格"]
+    Q -->|需要返修| V
+    Q -->|通过| D["交付成片，等你定稿"]
+```
 
-Installation targets are copy-tested, not a claim of native discovery or successful video production in those products. Before claiming native support on an agent/version, use a clean project to verify discovery, reference loading, an A and B run, resume after selection, tool-unavailable handling, and end-to-end production/review with an authorized example. Record versions, tools and limitations. [WorkBuddy delivery](FEATURES.md) remains a separate feature to implement and live-test.
+Skill 不自带视频生成或剪辑工具。选定方案不代表允许上传素材、付费或发布。
+
+<details>
+<summary>可选：把 Skill 安装到常用项目</summary>
+
+在源码目录运行，替换项目路径。安装器不会覆盖已有的 `rugui-content` 目录。
+
+```sh
+python3 install.py --agent codex --project "/path/to/project"
+```
+
+`codex` 可换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`cline` 或 `opencode`。已验证文件复制，未逐一验证客户端自动加载。若未识别，请指定安装目录中的 `SKILL.md`。[WorkBuddy 适配进度](FEATURES.md)
+
+</details>
