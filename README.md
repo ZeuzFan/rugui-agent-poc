@@ -1,69 +1,59 @@
 # Rugui Agent POC
 
-A shared agent skill for **approximately 15-second brand-visual + product zoom-in videos**, starting from supplied images.
+**Rugui Agent POC** (skill ID: `rugui-content`) is a portable Agent Skill for **brand and product zoom-in videos**, with a starting target of about 15 seconds. It runs as instructions in the host agent; there is no bundled model, video provider, or required Feishu integration.
 
-## V1 scope
+## v0.2: two creative routes, one production workflow
 
-Inputs → image review → creative direction and timed storyboard → generation/editing → video review → export and iteration record.
+| Route | Use it when | First handoff |
+| --- | --- | --- |
+| A · Reference-led | “Borrow this reference's look or pacing for our product.” | Observed traits, what to keep/adapt/exclude, and a migration direction |
+| B · Concept-led | “Here is the product; propose ways to tell its story.” | Product insight, three distinct concepts by default, recommendation and decision |
 
-- `brand-profile.md`: reusable brand direction, progressively defined by the user.
-- `video-brief.md`: requirements for each individual film.
-- `video-workflow.md`: production stages and tool-independent handoffs.
-- `video-review.md`: fidelity, motion, brand, and export acceptance checks.
+An inspiration image is not automatically a product asset. “Borrow just the lighting; invent the story” is B with a lighting constraint, not a third route. A reference-only run can plan and list captures but cannot use the borrowed object as the user's product. After a direction is chosen, both routes use the same storyboard, editing/generation, review, and handoff. Selection is not permission to generate externally or publish.
 
-The framework is defined; brand style and individual film requirements remain open. No rendering backend is implemented or selected yet. Product fidelity is central, especially during zoom-ins. Shot count and timing are driven by the brief. Missing rendering capabilities produce a labeled production package, not a claimed finished video. The skill ID remains `rugui-content` for continuity.
-
-Keep client images, filled private profiles, credentials, and generated client media outside this public repository unless their publication is explicitly authorized.
-
-## Portability contract
-
-The canonical skill is `SKILL.md`, with simple `name` and `description` YAML frontmatter and relative Markdown references. The planning instructions require no proprietary tools, model, API key, or network access. Actual video generation/editing requires suitable external or local tools. Research and media generation use the capabilities available in the host agent and expose limitations when unavailable.
-
-This is an initial compatibility scaffold, not a claim of end-to-end certification for every coding agent or version. Automatic discovery varies by product, version, and settings. The current documentation could not be retrieved during setup; the conventional installation paths below must be checked against the version you use. No live agent integration has been tested yet.
+- Start at [SKILL.md](SKILL.md) and [creative-router.md](creative-router.md).
+- A: [reference analysis and transfer](reference-analysis.md).
+- B: [creative engine](creative-engine.md), [method library](creative-library.md), [concept brief](concept-brief.md) and [creative review](creative-review.md).
+- Shared: [brand profile](brand-profile.md), [video brief](video-brief.md), [video workflow](video-workflow.md), [video review](video-review.md) and [supporting copy](editorial-workflow.md).
+- Optional: [planning handoff contract](plan-contract.md) and its offline Python checker.
+- Optional: [read-only shot review](review-handoff.md). Prepare a reduced JSON packet and check a reply for coverage, allowed fields and staleness; no network transport or agent invocation is included.
+- Optional: [export checks](video-review.md). Check a local constant-frame-rate clip against the brief with Python and FFmpeg; actual playback, product fidelity and final acceptance remain separate.
 
 ## Install into a project
-
-Clone or download this repository, then run (Python 3 required only for this helper):
 
 ```sh
 python3 install.py --agent codex --project /path/to/project
 ```
 
-| Agent target | Project-local destination | Validation status |
-| --- | --- | --- |
-| Codex | `.agents/skills/rugui-content/` | Copy installation tested; discovery untested |
-| Claude Code | `.claude/skills/rugui-content/` | Copy installation tested; discovery untested |
-| Cursor | `.cursor/skills/rugui-content/` | Copy installation tested; discovery untested |
-| GitHub Copilot | `.github/skills/rugui-content/` | Copy installation tested; discovery untested |
-| Gemini CLI | `.gemini/skills/rugui-content/` | Copy installation tested; discovery untested |
-| Windsurf | `.windsurf/skills/rugui-content/` | Copy installation tested; discovery untested |
-| Cline | `.cline/skills/rugui-content/` | Copy installation tested; discovery untested |
-| OpenCode | `.opencode/skills/rugui-content/` | Copy installation tested; discovery untested |
+| Agent target | Project-local destination |
+| --- | --- |
+| Codex | `.agents/skills/rugui-content/` |
+| Claude Code | `.claude/skills/rugui-content/` |
+| Cursor | `.cursor/skills/rugui-content/` |
+| GitHub Copilot | `.github/skills/rugui-content/` |
+| Gemini CLI | `.gemini/skills/rugui-content/` |
+| Windsurf | `.windsurf/skills/rugui-content/` |
+| Cline | `.cline/skills/rugui-content/` |
+| OpenCode | `.opencode/skills/rugui-content/` |
 
-Replace `codex` with the desired target. If Python is unavailable, create a `rugui-content` directory in the chosen skills location and copy `SKILL.md` and the five supporting Markdown files listed by `install.py` into it. Install into only the directories your agent needs to avoid duplicate discovery. The installer refuses to overwrite an existing skill.
+Use `python3 install.py --skills-dir /path/to/custom-skills` for a different install location. If Python is unavailable, copy the files in `install.py`'s `SKILL_FILES` list into `rugui-content/`, preserving relative paths. The installer refuses to overwrite an existing skill; back up the old copy and install to a clean location to test an upgrade. For agents without native discovery, explicitly ask them to read `SKILL.md` and its relevant references.
 
-For another agent or a customized discovery location:
+### Test the handoffs
 
 ```sh
-python3 install.py --skills-dir /path/to/project/custom-skills
+# A: reference-only planning is allowed.
+python3 scripts/validate_plan.py examples/reference-only.json
+# B: a fictional user-selected concept, with a timed storyboard and recorded missing footage.
+python3 scripts/validate_plan.py examples/selected-concept.json --stage storyboard
+# The same plan must fail the production check until the blockers are resolved.
+python3 scripts/validate_plan.py examples/selected-concept.json --stage production
+python3 -B -m unittest discover -s tests
 ```
 
-For agents without native skill discovery, explicitly ask them to read `SKILL.md` and follow its linked references. This provides a manual instruction fallback, not native skill integration. Root `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` provide lightweight entry points when working in this repository.
+The unit tests cover installation, relative links, source roles, task/revision/mode-specific selection and production checks, timeline coverage, video timing checks and read-only review exchange. The two examples are synthetic; they contain no real client assets, approvals or product facts. Plan checks inspect declarations, not actual consent or media. If migrating older records see [the updated contract](plan-contract.md); never manufacture a new approval for an old project.
 
-## Example requests
+## What is and is not verified
 
-- “Use rugui-content to plan a roughly 15-second brand film from these product photos; the visual direction is still a draft.”
-- “Use this approved brand profile and video brief to produce a hero view and detail zoom-in, preserving the product geometry.”
-- “Review this export against its source images and brief; flag deformation and flicker.”
+The repository provides a planning workflow and handoff checks; it does not include a rendering backend, hosted concept service, or automatic Feishu synchronization. Keep actual brand choices, per-run approvals, private briefs, media and credentials out of this public repository unless specifically approved for publication.
 
-## Validation before claiming native support
-
-For each supported agent/version: install into a clean project; confirm discovery; invoke the skill on a supplied-image video brief; verify that the reference file loads; test with rendering tools unavailable; and record the version, settings, and result. Also check that drafting does not trigger publishing. Structural validation and successful file copies alone do not establish behavioral compatibility.
-
-## Layout
-
-- `SKILL.md`: canonical entry point; five supporting Markdown files contain profiles, briefs, production/review guidance and optional copy guidance.
-- `install.py`: optional project-local installer, standard library only.
-- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`: repository entry points.
-
-Content strategy and brand-specific voice can be added as optional references without tying the shared skill to a single agent.
+Installation targets are copy-tested, not a claim of native discovery or successful video production in those products. Before claiming native support on an agent/version, use a clean project to verify discovery, reference loading, an A and B run, resume after selection, tool-unavailable handling, and end-to-end production/review with an authorized example. Record versions, tools and limitations. [WorkBuddy delivery](FEATURES.md) remains a separate feature to implement and live-test.

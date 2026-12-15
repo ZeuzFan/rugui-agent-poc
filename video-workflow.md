@@ -1,21 +1,21 @@
-# Video production workflow
+# Shared video production workflow
 
-## 1. Review the material
+## 1. Review inputs and choose the creative direction
 
-Create an asset list with source IDs, visible views, quality, usable crops, and limitations. Identify what is an actual product fact versus a visual reference. Do not infer hidden geometry from a single photograph.
+Inventory each asset by ID, role, permitted use, visible views, resolution and limitations. Unknown or reference-only images cannot stand in for the user's product. Use [creative-router.md](creative-router.md) for a new proposal, then record the decision in the [per-video brief](video-brief.md). If joining in progress, reuse the decision and evidence for the current revision.
 
-## 2. Plan the film
+## 2. Turn the direction into a timed storyboard
 
-Write a short creative direction and a timed storyboard. For every shot record: time range, purpose, source image IDs, framing and zoom target, camera/product motion, lighting/background treatment, transition, optional text/audio, and fidelity risks. Cover the requested timeline without gaps or unintended overlaps; account for transition overlaps in the final duration. Allocate atmosphere, hero view, and detail shots to the actual brief, not a fixed recipe.
+For each shot record: ID, time range, purpose in the story, product/supporting source IDs, framing and zoom target, motion, optional light/background/text/sound, transition, fidelity risks, and any missing captures. Make the purpose of the product close-up explicit. Cover the requested duration in order without gaps or unintentional overlaps. If using a crossfade, put its duration in the transition note and count it within the allocated timeline. Rough ideas and unselected alternatives can have draft timelines but cannot advance to production. Validate a structured [handoff](plan-contract.md) if using the optional checker.
 
-## 3. Produce with available tools
+## 3. Make with available, authorized tools
 
-Choose image-to-video, conventional pan/zoom editing, or a combination based on fidelity and capabilities. Use source image IDs in each shot's prompt or edit instructions. Keep prompts, constraints, generation parameters, tool/model versions when available, and outputs traceable. Generate only within the authorized scope and budget. When a tool or adequate image is missing, stop that production step and deliver the actionable plan and missing inputs.
+Choose image-to-video, conventional pan/zoom editing, or a combination based on fidelity and capabilities, not the creative route. Use source IDs in prompts and edit instructions. Keep parameters, tool/model versions when available, costs and outputs traceable. Check permissions for the actual tool and inputs. If a needed tool or material is missing or the authorized budget is reached, stop that step; deliver the actionable plan and unresolved items.
 
 ## 4. Assemble and review
 
-Assemble the timeline, transitions, and requested sound/text treatment. Inspect the actual video across each shot and transition; use playback and frame inspection where available. Apply [video-review.md](video-review.md). Revise specific failing shots within the agreed retry budget and report unresolved defects instead of concealing them.
+Assemble transitions, text, audio and format according to the brief. Inspect across shots and transitions and use [video-review.md](video-review.md). If the file passes technical checks but not creative intent, return to the failing shot or reconsider the direction when the idea itself fails. Keep untested checks separate and report unresolved defects.
 
-## 5. Handoff
+## 5. Handoff and learn
 
-Deliver the playable export, storyboard/source mapping, brand and brief revisions, production parameters or editable project if available, and the review record. Label state as planned, generated, reviewed, or user-approved. Track feedback as either a run-specific revision or a proposed brand-rule change. Keep client run assets outside the public shared-skill repository by default.
+Deliver the playable export when available, storyboard/source mapping, chosen option and revision, production settings, and review record. Label states separately: plan only, generated, technically reviewed, or user-approved. Retain versions and selected/rejected rationale in the run or authorized Feishu workspace; never require Feishu to execute the portable workflow. Propose reusable brand or method updates separately from one-off edits. Keep private data out of public GitHub.

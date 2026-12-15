@@ -1,28 +1,27 @@
 ---
 name: rugui-content
-description: Create roughly 15-second brand-visual and product zoom-in videos from supplied product images, brand direction, and a per-video brief. Use for source-image review, storyboards, production instructions, video generation or editing, and product-fidelity review.
+description: Plan and produce short brand and product zoom-in videos, typically 15 seconds. Use to adapt a reference's visual language, pitch original creative directions, storyboard, make, or review a product film.
 ---
 
-# Rugui brand and product video
+# Rugui Agent POC — Brand and product video
 
-V1 turns supplied images into an approximately 15-second brand-visual and product zoom-in video. Keep the skill identifier `rugui-content` stable for existing installations. Brand direction and per-video requirements evolve with the user; do not invent an approved house style.
+In guides and handoffs, call this skill **Rugui Agent POC**. Do not use the skill name as the client’s brand or on-screen copy.
 
-## Inputs
+One skill, two ways to find the idea, one production workflow. Creative route is independent of the production technique: either route can use original-image editing, generation, or both.
 
-Read the user's brand profile and run brief. Use [brand-profile.md](brand-profile.md) and [video-brief.md](video-brief.md) as templates when needed; do not treat their unfilled fields as requirements. Track which brand revision and brief revision the run uses. Explicit user instructions take priority; flag a conflict with a brand rule rather than silently rewriting the reusable profile.
+## Plan the right thing
 
-Inspect supplied images with available vision tools. Identify the product, usable views, resolution, visible details, and crop limits. Distinguish actual product references from mood references. If images cannot be inspected, disclose that limitation and avoid claiming a fidelity review. Ask only for missing details that block the current deliverable. Approximately 15 seconds is the starting target; confirm an exact duration or tolerance for final export when needed.
+1. Read the run's [video brief](video-brief.md) and any [approved brand profile](brand-profile.md). Unfilled fields are unknown. An experimental choice applies to this video only unless the user confirms it as a brand rule.
+2. Identify every asset by ID and role: `product`, `reference`, `brand`, or `unknown`. Split regions in a mixed image when necessary (e.g. photograph vs. sketch). Record visible evidence, limits, and use permission separately. A supplied image is not automatically the user's product or cleared for reuse. If visual inspection is unavailable, do not invent observations.
+3. Choose and record the route with [creative-router.md](creative-router.md):
+   - **A · Reference-led:** use [reference-analysis.md](reference-analysis.md) to learn and transfer presentation techniques, then offer a migration direction.
+   - **B · Concept-led:** use [creative-engine.md](creative-engine.md) to build distinct proposals, recommend one with reasons, and obtain the user's choice or explicit delegation. A reference can constrain a specific trait without changing the route.
+4. Record the choice against an option ID and proposal revision. Recommendation is not selection. An exploratory storyboard may be drafted on request before selection, but label it unselected. Do not start production based on an unchosen proposal. Ask one focused question only if its answer changes the requested deliverable; reference-only analysis and concept work can proceed without product photos.
 
-## Workflow
+## Produce only what is supported
 
-Follow [video-workflow.md](video-workflow.md): review inputs, develop the visual idea and timed storyboard, select available production tools, generate or edit, inspect the result, and package the handoff. Use [video-review.md](video-review.md) for the review.
+Use [video-workflow.md](video-workflow.md) to turn the chosen direction into a timed, source-mapped storyboard and follow it to review and handoff. If the user provides a chosen storyboard or requests a review, start at the relevant stage; don't restart ideation. Preserve product shape, material, color and visible markings; don't show a sketch or invented angle as evidence of the actual object. Set shot timing and zoom purpose from the brief, not a fixed formula.
 
-Balance brand atmosphere, whole-product presentation, and detail zoom-ins according to the brief. Do not impose a fixed shot count or timing formula. Preserve product geometry, proportions, material, color, markings, and visible construction. Never invent unseen sides or micro-details and present them as a faithful product depiction. Prefer a supported crop or restrained camera motion when the source cannot support a new view.
+Use available, authorized tools. A direction choice does not grant permission to spend, upload, publish, or reuse third-party media. If material, approval, or rendering capability is missing, stop the affected step and hand off the actionable plan and missing items. Report an actual inspected playable export separately from a plan, and separate technical review from user approval. Use [video-review.md](video-review.md) for the export.
 
-## Tool independence and completion
-
-The shared workflow does not depend on a specific coding agent, model, browser, or video vendor. Map the storyboard to tools actually available. Check supported inputs, duration, aspect ratio, audio, cost, and output handling before a production run. Respect the user's authorized budget and external-upload scope. A drafting request alone does not authorize publishing.
-
-If rendering or editing is unavailable, deliver a labeled production package: brief, storyboard, shot prompts/edit instructions, source mapping, and unresolved requirements. Do not call this a finished video. A video is complete only when an actual playable export has been inspected against the brief; distinguish generated, reviewed, and user-approved states.
-
-Deliver the video when available, plus concise source/brand/brief version records, parameters or edit instructions, review findings, and feedback for the next revision. Do not commit client images, private brand profiles, credentials, or generated client media to the public skill repository without explicit authorization for those assets.
+For structured handoffs, use [plan-contract.md](plan-contract.md). For a read-only second opinion, see [review-handoff.md](review-handoff.md). The optional standard-library checks validate declared inputs, not the creative reasoning, ownership or actual consent. A Markdown-only host can use the same rules manually. Keep filled plans, private brand rules, client media and credentials out of the public skill repository.

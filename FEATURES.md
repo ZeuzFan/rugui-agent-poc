@@ -4,7 +4,7 @@
 
 - 登记日期：2026-12-01
 - 状态：待实现、待实测
-- 目标：用户可在 WorkBuddy 中导入并启用 Rugui Skill，使用素材图片、品牌规范及当次 brief，执行约 15 秒品牌视觉＋产品 zoom-in 视频工作流。
+- 目标：用户可在 WorkBuddy 中导入并启用 Rugui Agent POC Skill，使用素材图片、品牌规范及当次 brief，执行约 15 秒品牌视觉＋产品 zoom-in 视频工作流。
 
 ### 实施范围
 

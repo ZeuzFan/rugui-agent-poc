@@ -15,6 +15,26 @@ TARGETS = {
     "opencode": ".opencode/skills",
 }
 
+SKILL_FILES = (
+    "SKILL.md",
+    "brand-profile.md",
+    "video-brief.md",
+    "video-workflow.md",
+    "video-review.md",
+    "editorial-workflow.md",
+    "creative-router.md",
+    "reference-analysis.md",
+    "creative-engine.md",
+    "creative-library.md",
+    "concept-brief.md",
+    "creative-review.md",
+    "plan-contract.md",
+    "review-handoff.md",
+    "scripts/validate_plan.py",
+    "scripts/review_handoff.py",
+    "scripts/check_export.py",
+)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -29,10 +49,17 @@ def main():
     destination = base.resolve() / "rugui-content"
     if destination.exists():
         parser.exit(1, f"Refusing to overwrite existing skill: {destination}\n")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.mkdir()
-    for name in ("SKILL.md", "editorial-workflow.md", "brand-profile.md", "video-brief.md", "video-workflow.md", "video-review.md"):
-        shutil.copy2(source / name, destination / name)
+    missing = [name for name in SKILL_FILES if not (source / name).is_file()]
+    if missing:
+        parser.exit(1, f"Incomplete source package: {', '.join(missing)}\n")
+    try:
+        destination.mkdir(parents=True, exist_ok=False)
+        for name in SKILL_FILES:
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source / name, target)
+    except OSError as exc:
+        parser.exit(1, f"Could not install skill: {exc}\n")
     print(f"Installed {destination}")
 
 
