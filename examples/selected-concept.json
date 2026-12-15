@@ -1,0 +1,98 @@
+{
+  "run_id": "fictional-bookmark-film",
+  "proposal_revision": "p1",
+  "route": "concept-led",
+  "route_reason": "Invent an original short film about a bookmark; no particular reference to match.",
+  "duration_seconds": 15,
+  "assets": [
+    {
+      "id": "P1",
+      "role": "product",
+      "use": "cleared-for-run",
+      "note": "Fictional front photo shows a fabric loop. It does not confirm strength, rear construction, or fit on a specific book."
+    }
+  ],
+  "options": [
+    {
+      "id": "B1",
+      "title": "Find your place",
+      "mechanism": "visual reveal",
+      "premise": "One loop tells the viewer which page to open.",
+      "hook": "Start on the loop peeking out from the closed book.",
+      "story": "Loop appears, book opens, bookmark takes focus.",
+      "zoom": "Reveal the loop's function by showing where it meets the page.",
+      "feasibility": "Needs real closed-book and page-opening footage. Don't simulate fit from P1.",
+      "brand_fit": "Shows the use in one quiet action; not a brand rule."
+    },
+    {
+      "id": "B2",
+      "title": "A soft interruption",
+      "mechanism": "material contrast",
+      "premise": "The soft loop breaks a row of hard lines.",
+      "hook": "Frame the loop against a clean diagonal.",
+      "story": "Follow the line, discover the softer curve, then show the full product.",
+      "zoom": "Show the fabric texture, only as sharp as the source permits.",
+      "feasibility": "Test a crop of P1; get a clearer front photo if the close-up softens.",
+      "brand_fit": "A visual-only option; palette and text remain undecided."
+    },
+    {
+      "id": "B3",
+      "title": "See you tomorrow",
+      "mechanism": "micro-story",
+      "premise": "Make putting down a book feel like pausing a conversation.",
+      "hook": "Two hands reach for an open book, then one waits.",
+      "story": "A reader stops for the evening; the bookmark keeps the invitation to return.",
+      "zoom": "The loop signals the story can resume; not a claim about physical performance.",
+      "feasibility": "Needs hands, book footage and confirmed on-screen copy if used.",
+      "brand_fit": "Tests a human story rather than a purely graphic style."
+    }
+  ],
+  "recommendation": {
+    "option_id": "B2",
+    "reason": "B2 is the quickest faithful presentation test with the fictional front image."
+  },
+  "selection": {
+    "run_id": "fictional-bookmark-film",
+    "option_id": "B1",
+    "proposal_revision": "p1",
+    "basis": "user-selected",
+    "decision": "Fictional test decision: use B1 because showing the bookmark in context matters more than the simplest edit."
+  },
+  "storyboard": {
+    "run_id": "fictional-bookmark-film",
+    "option_id": "B1",
+    "proposal_revision": "p1",
+    "revision": "s1",
+    "shots": [
+      {
+        "id": "S1",
+        "start": 0,
+        "end": 5.25,
+        "purpose": "Show the loop before the bookmark is visible.",
+        "instruction": "Capture the actual bookmark inserted in a book. Frame the loop and hold.",
+        "shows_product": true,
+        "source_ids": [],
+        "blocker": "Need closed-book footage with the real loop visible."
+      },
+      {
+        "id": "S2",
+        "start": 5.25,
+        "end": 10,
+        "purpose": "Show where the loop leads.",
+        "instruction": "Cut to the actual page opening and keep the loop in view.",
+        "shows_product": true,
+        "source_ids": [],
+        "blocker": "Need real page-opening footage; P1 is not evidence of book fit."
+      },
+      {
+        "id": "S3",
+        "start": 10,
+        "end": 15,
+        "purpose": "Leave the viewer with the product details.",
+        "instruction": "Cut to P1 and use a restrained detail push-in; do not reconstruct the back.",
+        "shows_product": true,
+        "source_ids": ["P1"]
+      }
+    ]
+  }
+}

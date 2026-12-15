@@ -1,0 +1,40 @@
+{
+  "run_id": "fictional-reference-study",
+  "proposal_revision": "p1",
+  "route": "reference-led",
+  "route_reason": "The fictional user wants the side-light reveal from a reference still applied to their own ceramic tile.",
+  "duration_seconds": 15,
+  "assets": [
+    {
+      "id": "R1",
+      "role": "reference",
+      "use": "analysis-only",
+      "note": "Fictional still showing raking light on a carved surface. No footage, timing, or user-product evidence."
+    }
+  ],
+  "reference_transfers": [
+    {
+      "reference_id": "R1",
+      "evidence": "Light from the left makes the texture legible in the fictional still. Camera motion is not established by a still.",
+      "adaptation": "Capture the user's tile face under raking light; propose a push-in without copying the reference object or design.",
+      "status": "needs-capture"
+    }
+  ],
+  "options": [
+    {
+      "id": "A1",
+      "title": "Read the surface",
+      "mechanism": "transfer a lighting technique",
+      "premise": "A shadow reveals the depth of the tile pattern.",
+      "hook": "Open on one ridge catching a stripe of light.",
+      "story": "Abstract detail, then surface reveal, then the whole tile. Proposed timing, not reference timing.",
+      "zoom": "Reveal the relief depth supported by a close-up of the real tile.",
+      "feasibility": "Capture a front image and an illuminated close-up of the user's tile. Reference-only planning for now.",
+      "brand_fit": "Treat simple lighting as a proposed direction, not an approved brand rule."
+    }
+  ],
+  "recommendation": {
+    "option_id": "A1",
+    "reason": "It transfers the light relationship without using the reference product or assuming nonexistent footage."
+  }
+}
