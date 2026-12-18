@@ -1,0 +1,8 @@
+{
+  "hot_tags": ["开学"],
+  "products": [
+    {"id": "DEMO-01", "active": true, "tags": ["冬日"], "last_used": null},
+    {"id": "DEMO-02", "active": true, "tags": ["开学"], "last_used": "2026-09-01"},
+    {"id": "DEMO-03", "active": false, "tags": ["开学"], "last_used": null}
+  ]
+}

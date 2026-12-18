@@ -1,0 +1,12 @@
+{
+  "schema": "rugui-pack/0.3", "run_id": "demo-winter", "revision": "r1",
+  "source": "fictional", "route": "reference-led", "reference_id": "DEMO-LIGHT",
+  "event": {"name": "虚拟冬日企划", "date": "2027-02-10", "major": true,
+            "long_holiday": true, "extra_days": 7},
+  "product": {
+    "id": "DEMO-01", "label": "窗棂形书签（虚构）", "series": "留一扇窗",
+    "emotion": "陪伴", "story_core": "灯熄了，书页间还有一扇亮着的窗。",
+    "white_id": null, "view_ids": [], "locks": ["三个方形开口，最上方一个小圆孔"]
+  },
+  "logo_required": true, "clearances": {}
+}

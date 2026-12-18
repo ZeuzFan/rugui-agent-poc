@@ -1,0 +1,18 @@
+{
+  "schema": "rugui-pack/0.3", "run_id": "demo-scoped", "revision": "r2",
+  "source": "custom", "route": "concept-led",
+  "event": {"name": "虚拟读书日", "date": "2027-04-23", "major": false, "campaign": true},
+  "product": {
+    "id": "DEMO-02", "label": "带布环的书签（模拟客订单）", "emotion": "友情",
+    "white_id": "P1", "view_ids": ["P2"], "locks": ["只保留一个圆形布环"], "scale_ref": "DEMO-SCALE"
+  },
+  "video_targets": ["douyin-9x16-v1"],
+  "visual_id": "DEMO-KV1", "watermark_id": "DEMO-WM", "model_id": "DEMO-M1",
+  "clearances": {
+    "white": {"product_id": "DEMO-02", "status": "approved", "ref": "DEMO-LOCK", "white_id": "P1"},
+    "images": {"product_id": "DEMO-02", "status": "approved", "ref": "DEMO-IMAGES", "asset_ids": ["P1", "P2"]},
+    "visual": {"product_id": "DEMO-02", "status": "approved", "ref": "DEMO-VISUAL", "visual_id": "DEMO-KV1", "white_id": "P1", "route": "concept-led"},
+    "story": {"product_id": "DEMO-02", "status": "approved", "ref": "DEMO-CONSENT", "story_id": "DEMO-S1", "channels": ["wechat"], "emotion": "友情"},
+    "mechanism": {"product_id": "DEMO-02", "status": "approved", "ref": "DEMO-RULES", "event_name": "虚拟读书日", "event_date": "2027-04-23"}
+  }
+}

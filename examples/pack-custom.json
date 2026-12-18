@@ -1,0 +1,9 @@
+{
+  "schema": "rugui-pack/0.3", "run_id": "demo-real", "revision": "r1",
+  "source": "custom", "event": null, "route": "concept-led",
+  "product": {
+    "id": "DEMO-02", "label": "带布环的书签（模拟客订单）", "emotion": "友情",
+    "white_id": "P1", "view_ids": ["P2"], "locks": ["保留一个圆形布环", "不要添加文字"]
+  },
+  "clearances": {"story": {"status": "pending"}}
+}
