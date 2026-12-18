@@ -1,61 +1,72 @@
-# Rugui Agent POC
+# Rugui Agent POC · 一体化内容包 v0.3
 
-用一张产品图，和 AI 助手一起设计一条**约 15 秒的品牌短片**：怎么开场、镜头推近哪个细节、最后让人记住什么。
+一份产品档案，统一商片、视频和五个渠道的图文。**先分清产品来自哪里，再决定怎么拍。** 只做单条视频也可以。
 
-[下载 v0.2 源码包](https://github.com/ZeuzFan/rugui-agent-poc/archive/refs/heads/codex/rugui-v0.2.zip) · [中文使用指南与分镜示例](GUIDE.md) · [成片验收清单](video-review.md)
+[中文使用指南](GUIDE.md) · [空白产品档案](templates/content-brief.json) · [整包验收](pack-review.md)
 
-## 第一次用，不用安装
+## 直接试用，不用写代码
 
-1. 解压源码包，用能读文件和图片的 AI 助手打开包含 [SKILL.md](SKILL.md) 的文件夹。
-2. 在对话里附上你有权使用的产品照，选下面一段发送。不要把私有素材提交到公开仓库。
+用能读取项目文件的 AI 助手打开本目录，把下面一段发给它。真实照片和合同留在私有项目里。
 
-**有想借鉴的拍法？再附一张参考图，走 A · 模仿路线。**
-
-```text
-请先读 SKILL.md。图 1 是我的产品。
-图 2 仅供分析，只借鉴侧光和留白。
-为图 1 设计一条 15 秒短片。
-先给拍法和补拍清单，不要出片。
-```
-
-**只有产品照？走 B · 创意路线。**
+**场景一 · 节点没有现成客订产品**
 
 ```text
-请先读 SKILL.md。图 1 是我的产品。
-请给 3 种不同的 15 秒短片拍法。
-每种写清怎么开场、推近哪里、为什么。
-推荐最适合现有素材的一种，等我选。
+请读 SKILL.md。做一个读书日品牌企划，没有客订产品。
+先提系列名、情感线、一句话故事核和白底设计方向。
+这是大节点，请列出整包物料和活动缺项，先不制作。
 ```
 
-**选好后继续说：**“我选 B2。请把 15 秒拆成分镜，逐镜标出起止时间、素材、推近目标和缺少的镜头。”把 `B2` 换成你选的方案编号。
+**场景二 · 日常有真实客订产品**
+
+```text
+请读 SKILL.md。图 1 是本款白底图，图 2 是同款侧面。
+只获准展示产品，不能讲客户故事。先列不可改变的细节，
+再给主视觉方向、各渠道交付清单和待确认项。不要外传。
+```
 
 ## 工作流架构
 
 ```mermaid
 flowchart TD
-    I["素材与品牌要求"] --> A["A · 模仿：拆解参考拍法"]
-    I --> B["B · 创意：提出不同故事"]
-    A --> S["你选方向，助手写分镜"]
-    B --> S
-    S -->|素材、工具和授权齐备| V["剪辑或生成视频"]
-    S -->|条件不足| H["交付分镜和缺项清单"]
-    V --> Q["验收产品细节、运镜和规格"]
-    Q -->|需要返修| V
-    Q -->|通过| D["交付成片，等你定稿"]
+    I["内容需求"] --> D["节点无客订 · AI 设计与故事核"]
+    I --> C["真实客订 · 热点匹配或轮排"]
+    C --> R["逐渠道授权 · 未获准只展示产品"]
+    D --> P["单品档案 · 唯一白底图与外观约束"]
+    R --> P
+    P --> V["A 模仿 / B 创意 · 人工确认视觉样板"]
+    V --> S["商片 · 双版本"]
+    V --> F["渠道视频"]
+    V --> T["五渠道图文"]
+    V --> M["活动 · 大节点必选"]
+    S --> Q["统一验收 · 缺项退回对应模块"]
+    F --> Q
+    T --> Q
+    M --> Q
+    Q --> H["人工定稿 · 交付与复盘"]
 ```
 
-Skill 不自带视频生成或剪辑工具。选定方案不代表允许上传素材、付费或发布。
+**A · 模仿** 借参考的技法；**B · 创意** 从产品出发找新表达。两种业务场景都能选 A 或 B。真实产品遇节点只加活动，不改真实情感线。
 
-<details>
-<summary>可选：把 Skill 安装到常用项目</summary>
+## 本地试跑（可选）
 
-在源码目录运行，替换项目路径。安装器不会覆盖已有的 `rugui-content` 目录。
+源码包内运行，Python 3 标准库即可。使用包不含源码示例和安装器，可直接加载 `SKILL.md`。
 
 ```sh
-python3 install.py --agent codex \
-  --project "/path/to/project"
+python3 scripts/content_pack.py select examples/pack-catalog.json
+python3 scripts/content_pack.py plan examples/pack-custom.json --out private-runs/demo-01
+python3 scripts/content_pack.py plan examples/pack-event.json --out private-runs/demo-02
 ```
 
-`codex` 可换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`cline` 或 `opencode`。已验证文件复制，未逐一验证客户端自动加载。若未识别，请指定安装目录中的 `SKILL.md`。[WorkBuddy 适配进度](FEATURES.md)
+先看每个目录的 `WORKBOARD.md`。任务卡与验收单是计划，不是成片；不会自动上传、发消息或发布。出图和剪辑需要另有工具及授权。
+
+<details>
+<summary>安装到常用项目与运行测试</summary>
+
+```sh
+python3 install.py --agent codex --project "/path/to/project"
+python3 -B -m unittest discover -s tests
+```
+
+`codex` 可换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`cline` 或 `opencode`。也可使用 `--skills-dir` 指定目录。稳定 ID 仍为 `rugui-content`，安装不覆盖旧版，请用干净项目试用。文件复制测试不代表各客户端都已实测。[WorkBuddy 适配进度](FEATURES.md)
 
 </details>

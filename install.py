@@ -17,6 +17,15 @@ TARGETS = {
 
 SKILL_FILES = (
     "SKILL.md",
+    "pack-workflow.md",
+    "product-source.md",
+    "studio.md",
+    "campaign.md",
+    "pack-review.md",
+    "templates/content-brief.json",
+    "scripts/content_pack.py",
+    "scripts/pack_rules.py",
+    "scripts/pack_review.py",
     "brand-profile.md",
     "video-brief.md",
     "video-workflow.md",

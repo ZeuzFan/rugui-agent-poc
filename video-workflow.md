@@ -1,5 +1,7 @@
 # Shared video production workflow
 
+For a [content pack](pack-workflow.md), inherit this channel’s product, story scope and visual decision. Only use the original logo. A product demonstration, creative reveal, narrative, short drama, behind-the-scenes film or unboxing is possible when evidence and permissions allow. The requested channel sets the format; 15 seconds is a starting point, not a hard limit. A real-order product without story permission is product-only even on a holiday.
+
 ## 1. Review inputs and choose the creative direction
 
 Inventory each asset by ID, role, permitted use, visible views, resolution and limitations. Unknown or reference-only images cannot stand in for the user's product. Use [creative-router.md](creative-router.md) for a new proposal, then record the decision in the [per-video brief](video-brief.md). If joining in progress, reuse the decision and evidence for the current revision.

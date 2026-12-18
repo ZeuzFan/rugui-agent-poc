@@ -1,5 +1,12 @@
-# Supporting copy
+# 渠道编辑与配文
 
-Both creative routes share [video-workflow.md](video-workflow.md).
+先读本渠道任务卡的 `mode`。`fictional` 用故事化品牌叙事，说明是概念；`verified-story` 只在本渠道按核实片段做情景化表达；`product-only` 只谈看得见的产品，不替客户构造场景、动机、关系、引语或经历。跨渠道复用同一张图时按目标渠道**重新**检查可用范围。若某张图含人物或故事线索，不能用作无授权产品版。
 
-When the brief requests on-screen copy, a caption, or a voiceover: preserve source-backed claims, follow brand voice, fit the actual timing and readable area, and distinguish optional copy from approved wording. Do not add copy or narration to a visual-only brief by default.
+| 渠道 | 交付与自检 |
+|---|---|
+| 小红书 | 封面、内页、标题、正文、标签。封面给一个明确看点，内页用全貌和细节回答，文案与图对应；未获故事许可改用产品观察。 |
+| 公众号 | 一篇完整长图文。可常规、SVG、条漫或其他适宜形式；品牌叙事，不冒充客订，不加价格或材质。真实故事仅在公众号明确获准时写。 |
+| 朋友圈 | 一张独立可读的转发图，按需配短文。检查缩略图、关键细节和来源。 |
+| 抖音、视频号 | **分别**交标题和封面，按本次实际画幅与播放器复核，不能只交一个通用标题。视频另见[制作单](video-workflow.md)。 |
+
+只做视频配文时：按请求提供屏幕文字、标题或旁白，跟随真实时长和可读区域，区分试写与定稿。视觉版不默认加字幕、旁白和标识。
